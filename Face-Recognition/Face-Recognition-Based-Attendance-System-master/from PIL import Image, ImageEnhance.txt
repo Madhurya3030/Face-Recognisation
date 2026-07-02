@@ -1,0 +1,20 @@
+from PIL import Image, ImageEnhance
+
+def enhance_photo(input_image_path, output_image_path, resize_factor=2.0, contrast_factor=1.5):
+    # Open the input image
+    input_image = Image.open(input_image_path)
+    
+    # Resize the image
+    resized_image = input_image.resize((int(input_image.width * resize_factor), int(input_image.height * resize_factor)), Image.LANCZOS)
+    
+    # Enhance contrast
+    contrast_enhancer = ImageEnhance.Contrast(resized_image)
+    contrast_enhanced_image = contrast_enhancer.enhance(contrast_factor)
+    
+    # Save the enhanced image
+    contrast_enhanced_image.save(output_image_path)
+
+# Example usage:
+input_image_path = "input_photo.jpg"
+output_image_path = "enhanced_photo.jpg"
+enhance_photo(input_image_path, output_image_path)
